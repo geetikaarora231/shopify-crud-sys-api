@@ -1,0 +1,8 @@
+%dw 2.0
+
+type auto_5400c1b3_50de_4b9e_a85f_1384c5fa4b75_Output_Payload = {
+  message: String, 
+  status: Number, 
+  _?: Any
+}
+

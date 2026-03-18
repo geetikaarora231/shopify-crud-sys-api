@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<configuration doc:name="Configuration" doc:id="7b09e5bf-76bd-4d08-93c4-75882f6dc798" defaultErrorHandler-ref="common-exception-handler" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="09469fd5-857c-4903-a72d-ab8c5182d15c" file="properties\secure\config-dev-secure.yaml" key="1234567891234567" />
+	<configuration-properties doc:name="Configuration properties" doc:id="9c11a279-aea5-440c-a3d1-1bc3c385f404" file="properties\config-dev.yaml" />
+	<configuration-properties doc:name="Configuration properties" doc:id="7f1bf698-86ab-4466-9da5-40053e435523" file="properties\common\common.yaml" />
+</mule>

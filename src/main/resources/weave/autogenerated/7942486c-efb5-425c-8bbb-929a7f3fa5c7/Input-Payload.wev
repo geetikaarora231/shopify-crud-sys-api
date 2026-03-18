@@ -1,0 +1,11 @@
+%dw 2.0
+
+type auto_7942486c_efb5_425c_8bbb_929a7f3fa5c7_Input_Payload = {
+  firstName: String, 
+  lastName: String, 
+  name: String, 
+  externalId: Number, 
+  email: String, 
+  _?: Any
+}
+

@@ -1,0 +1,13 @@
+%dw 2.0
+
+type auto_78112caa_0042_42ed_ba42_61e8493da1fb_Output_Variables_request = {|
+  host: String, 
+  method: String, 
+  path: String, 
+  queryParams: {|
+    grant_type: String, 
+    client_id: String, 
+    client_secret: String
+  |}
+|}
+

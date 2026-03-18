@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:os="http://www.mulesoft.org/schema/mule/os" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+	
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="1fc7da71-d931-4989-88f8-91203186e722">
+		<http:request-connection protocol="HTTPS" host="#[vars.request.host]" />
+	</http:request-config>
+	<os:object-store name="Object_store" doc:name="Object store" doc:id="dbd10cc6-ae21-4578-be27-735c0e469e30" entryTtl="1" entryTtlUnit="HOURS" expirationInterval="59"/>
+	<sub-flow name="common-request-auth-sub-flow" doc:id="d543d618-a190-4763-b68b-b0b918df19e1" >
+		<logger level="INFO" doc:name="START" doc:id="703ebdbe-eb7a-4040-93c6-22856fb9d383" message="Common auth request flow started"/>
+		<os:retrieve doc:name="accessToken" doc:id="bd409786-6180-493b-9fcc-55a3768e33e9" key="accessToken">
+			<os:default-value ><![CDATA[#[""]]]></os:default-value>
+		</os:retrieve>
+		<choice doc:name="is payload Empty?" doc:id="041e3ed6-1549-477f-b9a0-062adb3df260" >
+			<when expression="#[isEmpty(payload)]">
+				<http:request method="#[vars.request.method]" doc:name="Common Request" doc:id="3ac91a6d-501d-4444-a980-30d4d11ad221" path="#[vars.request.path]" config-ref="HTTP_Request_configuration">
+			<http:body><![CDATA[#[vars.request.body]]]></http:body>
+			<http:headers><![CDATA[#[vars.request.headers]]]></http:headers>
+			<http:query-params><![CDATA[#[vars.request.queryParams default {}]]]></http:query-params>
+		</http:request>
+				<os:store doc:name="accessToken" doc:id="2d84db0d-c3a7-48d0-a6b1-210f505cbe53" key="accessToken" objectStore="Object_store">
+				</os:store>
+			</when>
+			<otherwise >
+				<logger level="INFO" doc:name="Token Retrieved" doc:id="df2a8ec4-c07e-4693-998b-f1f1dbf67a09" message="Access Token Retrieved Successfully"/>
+			</otherwise>
+		</choice>
+		<logger level="INFO" doc:name="END" doc:id="2662bfba-b153-4205-aee4-0f3280c9e8b1" message="Common auth request flow ended"/>
+	</sub-flow>
+	<sub-flow name="common-request-sub-flow" doc:id="cfd029ba-33a2-4c38-98ec-3d5f95c956c4" >
+		<logger level="INFO" doc:name="START" doc:id="909d875a-c68b-4d39-8d37-d357561b49bd" message="Common Request flow started"/>
+		<http:request method="#[vars.request.method]" doc:name="common" doc:id="ffa51586-25bc-40b9-9cbf-44d386924bd2" path="#[vars.request.path]" config-ref="HTTP_Request_configuration">
+			<http:body><![CDATA[#[vars.request.body]]]></http:body>
+			<http:headers><![CDATA[#[vars.request.headers]]]></http:headers>
+			<http:query-params><![CDATA[#[vars.request.queryParams default {}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="END" doc:id="097f1c7a-e249-4eb4-8d5f-4ded5ad8dada" message="Common request flow ended"/>
+	</sub-flow>
+</mule>

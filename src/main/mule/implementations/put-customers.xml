@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="put-customers-sub-flow" doc:id="7942486c-efb5-425c-8bbb-929a7f3fa5c7" >
+		<logger level="INFO" doc:name="Start" doc:id="83f21fb4-6c99-4ec7-9bad-cf2af4ac14d2" />
+		<ee:transform doc:name="vars : request" doc:id="8637ff2b-8010-4ef3-a850-3ecc8850864b" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable resource="dwl/accessToken.dwl" variableName="request" />
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="common-request-auth-sub-flow" doc:id="8aa2a6da-2e2d-477c-a540-56813187ee18" name="common-request-auth-sub-flow" target="token" targetValue="#[payload.access_token]"/>
+		<ee:transform doc:name="vars : request" doc:id="df6002e0-93c5-4936-8870-d6199828cd3d" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable resource="dwl/putCustomers.dwl" variableName="request" />
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="common-request-sub-flow" doc:id="64ecf2b9-0507-44f9-81de-9034369ced8b" name="common-request-sub-flow"/>
+		<logger level="INFO" doc:name="End" doc:id="c3ec85cf-afc4-4f18-bfb4-a014474d6754" />
+	</sub-flow>
+</mule>

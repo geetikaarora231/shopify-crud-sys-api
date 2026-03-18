@@ -1,0 +1,34 @@
+# Dev Configuration
+
+# Request Configuration
+sapi:
+  host: "4iec2s-ib.myshopify.com"
+  oauthpath: "/admin/oauth/access_token"
+  path: "/admin/api/2024-01/graphql.json"
+  post:
+    method: "POST"
+  retrieve:
+    method: "GET"
+  del:
+    method: "DELETE"
+  put:
+    method: "PUT"
+    
+    
+shopifyapi:
+  host: "shopify-crud-sys-api-birthh.rajrd4-2.usa-e1.cloudhub.io"
+  path: "/api/customer"
+  variablepath: "/api/customer/"
+  post:
+    method: "POST"
+  retrieve:
+    method: "GET"
+  delete:
+    method: "DELETE"
+  put:
+    method: "PUT"
+
+
+
+
+ 

@@ -1,0 +1,8 @@
+# Common Configuration
+
+
+# Request Configuration
+sapi:
+  get:
+    query: ""
+
